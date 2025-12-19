@@ -43,6 +43,53 @@ document.addEventListener("DOMContentLoaded",function(){
     });
   },{threshold:0.12,rootMargin:"0px 0px -10%"});
   nodes.forEach(function(n){io.observe(n)});
+  var trigger=document.createElement("div");
+  trigger.id="edge-hover-trigger";
+  document.body.appendChild(trigger);
+  var header=document.querySelector(".site-header");
+  var closeTimer=null;
+  var tip=document.createElement("div");
+  tip.id="edge-tip";
+  tip.textContent="右端にカーソルでメニュー";
+  document.body.appendChild(tip);
+  var open=function(){document.body.classList.add("sidebar-open");tip.style.opacity="0";tip.style.visibility="hidden"};
+  var scheduleClose=function(){
+    if(closeTimer) clearTimeout(closeTimer);
+    closeTimer=setTimeout(function(){document.body.classList.remove("sidebar-open");tip.style.opacity="1";tip.style.visibility="visible"},260);
+  };
+  trigger.addEventListener("mouseenter",open);
+  trigger.addEventListener("mouseleave",scheduleClose);
+  if(header){
+    header.addEventListener("mouseenter",function(){if(closeTimer) clearTimeout(closeTimer);open()});
+    header.addEventListener("mouseleave",scheduleClose);
+  }
+  setTimeout(function(){tip.style.opacity="1";tip.style.visibility="visible"},600);
+  var newsText="お知らせ: 現在は公式サイトのみ公開中です。クライアントのダウンロードは近日公開予定。準備が整い次第、ダウンロードページにて開始します。";
+  var makeNews=function(cls){
+    var wrap=document.createElement("div");
+    wrap.className="site-news "+cls;
+    var icon=document.createElement("div");
+    icon.className="icon";
+    icon.textContent="📰";
+    var msg=document.createElement("div");
+    msg.className="msg";
+    msg.textContent=newsText;
+    wrap.appendChild(icon);
+    wrap.appendChild(msg);
+    return wrap;
+  };
+  var isHome=location.pathname.endsWith("/")||location.pathname.endsWith("index.html");
+  if(isHome){
+    var actions=document.querySelector(".hero-actions");
+    var target=document.querySelector(".hero-inner");
+    var n=makeNews("site-news-home site-news-urgent");
+    if(actions){actions.insertAdjacentElement("afterend",n)}else if(target){target.appendChild(n)}
+  }else{
+    var ph=document.querySelector(".page-hero .container");
+    var sec=document.querySelector(".section .container");
+    var n=makeNews("site-news-urgent");
+    if(ph){ph.insertAdjacentElement("beforeend",n)}else if(sec){sec.insertAdjacentElement("afterbegin",n)}
+  }
   if(location.pathname.endsWith("/download.html")||location.pathname.endsWith("download.html")){
     var params=new URLSearchParams(location.search);
     if(params.get("from")!=="cta"){location.href="index.html";return;}
