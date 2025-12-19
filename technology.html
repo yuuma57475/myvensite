@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology | Myven Client</title>
+<meta name="description" content="Myven Clientの技術。描画最適化、入力遅延対策、ネットワーク制御、独自構造、なぜ速いのか。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=xmas1">
+</head>
+<body class="theme-xmas">
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">Myven Client</a>
+    <nav class="nav">
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="technology.html" class="active">Technology</a>
+      <a href="developer.html">Developer</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="faq.html">FAQ</a>
+      <a href="community.html">Community</a>
+      <a href="final.html">Message</a>
+      <a class="btn btn-ghost" href="https://discord.gg/HZ37fEkDS5" target="_blank" rel="noopener noreferrer">Discord</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Technology</h1>
+      <p>「なぜ速いのか」を簡潔に。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>描画最適化</h2>
+      <p>描画パイプラインを段階的に整理し、不要なドローコールを削減。ジオメトリのキャッシュ、テクスチャのアトラシング、バッチングでGPU負荷とCPUオーバーヘッドを低減。可視領域の優先更新とバックフェイス抑制でフレームを安定化。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>入力遅延対策</h2>
+      <p>入力イベントの集約と短経路化で、キーボード・マウスの反応遅れを抑える。フレーム更新に対する入力処理のタイミングを調整し、体感遅延を最小化。高頻度サンプリングと予測的補正は、過度な補間を避けつつ安定性を維持。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>ネットワーク制御</h2>
+      <p>通信は安定性優先。過度な再送や過剰なバッファは避ける。WebSocket送受信を適切にバッチングし、RTTの揺らぎを平滑化。Tickの整合性を意識した処理で、ヒット判定と移動の矛盾を抑える。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>独自構造・独自設計</h2>
+      <p>レンダリング・入力・ネットワークの層を分離し、責務を明確化。必要に応じて独自実装へ置換可能なモジュール設計を採用。最適化の影響範囲を限定しつつ、競技志向の調整を継続。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>なぜ速いのか</h2>
+      <p>局所対策ではなく、全体設計の見直し。描画・入力・通信の各段で待ち時間と揺らぎを削減し、体感速度と安定性を両立。数値は環境で変動するが、原理は一貫。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">Myven Client</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="developer.html">Developer</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="faq.html">FAQ</a>
+      <a href="community.html">Community</a>
+      <a href="final.html">Message</a>
+      <a href="https://discord.gg/HZ37fEkDS5">Discord</a>
+    </div>
+    <div class="footer-copy">© Myven Client. 日本発・PvP特化。</div>
+  </div>
+</footer>
+<script src="assets/main.js?v=xmas1"></script>
+</body>
+</html>
